@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bhushan Upwanshi | SDET</title>
+<meta name="description" content="Bhushan Upwanshi, SDET at Bajaj Finserv Health. Builds test frameworks and AI agents for QA: an agentic kit that writes test cases from work items, a RAG portal used by about 80% of the QA team, and a Playwright migration that cut regression from 2 hours to 40 minutes.">
+<meta property="og:title" content="Bhushan Upwanshi | SDET">
+<meta property="og:description" content="Agentic QA tools, RAG and LLM evaluation, plus test frameworks in Playwright, Selenium, REST Assured and Kafka. Two engineering awards, one published npm package.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#07090d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-glow" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="logo mono"><span class="cat" aria-hidden="true">^..^</span> bu<span>.</span>test()</a>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#awards">Awards</a>
+      <a href="#oss">Open source</a>
+      <a href="#skills">Skills</a>
+      <a href="#journey">Career</a>
+      <a href="#contact" class="nav-cta">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero wrap">
+  <div class="hero-copy">
+    <p class="pill"><span class="dot"></span> Open to SDET roles across India and remote</p>
+    <h1>I build test frameworks <span class="grad">and AI agents for QA.</span></h1>
+    <p class="lead">I'm Bhushan, an SDET at <strong>Bajaj Finserv Health</strong>. I co-architected our move to Playwright and built our Kafka event-validation framework. I also work on AI for QA: an <strong>agentic kit</strong> that turns Azure DevOps work items into test cases, and a <strong>RAG portal</strong> that about 80% of our QA team uses.</p>
+    <div class="cta">
+      <a class="btn primary" href="#work">See the work</a>
+      <a class="btn" href="Bhushan_Upwanshi_SDET.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+      <a class="btn icon" href="https://github.com/BhushanUpwanshi" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <a class="btn icon" href="https://linkedin.com/in/bhushanupwanshi" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+      </a>
+    </div>
+    <ul class="badges">
+      <li><i class="ic violet"></i>Agentic QA kit with Claude Code</li>
+      <li><i class="ic blue"></i>RAG portal, ~80% team adoption</li>
+      <li><i class="ic green"></i>67% faster regression</li>
+      <li><i class="ic amber"></i>2 engineering awards</li>
+    </ul>
+  </div>
+
+  <div class="terminal" aria-label="Animated terminal showing a regression run">
+    <div class="term-bar"><i></i><i></i><i></i><span class="mono">bhushan@bfhl: ~/qa</span></div>
+    <pre class="term-body mono" id="term"></pre>
+  </div>
+</section>
+
+<!-- ============ IMPACT ============ -->
+<section id="impact" class="wrap section">
+  <div class="stats">
+    <div class="stat reveal">
+      <b><span class="count" data-to="67">0</span>%</b>
+      <span>faster full regression<br><em>2 hours to 40 minutes</em></span>
+    </div>
+    <div class="stat reveal">
+      <b><span class="count" data-to="15000" data-sep="1">0</span>+</b>
+      <span>data-driven API validations<br><em>across 5 microservices</em></span>
+    </div>
+    <div class="stat reveal">
+      <b><span class="count" data-to="3000" data-sep="1">0</span>+</b>
+      <span>data-driven UI validations<br><em>Playwright, Page Object Model</em></span>
+    </div>
+    <div class="stat reveal">
+      <b>~<span class="count" data-to="80">0</span>%</b>
+      <span>of the QA team uses<br><em>the RAG portal I took to release</em></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CASE STUDIES ============ -->
+<section id="work" class="wrap section">
+  <div class="sec-head reveal">
+    <p class="mono eyebrow">// selected work at Bajaj Finserv Health</p>
+    <h2>What I built, and what changed because of it</h2>
+  </div>
+
+  <!-- 1. Migration -->
+  <article class="case reveal">
+    <div class="case-meta">
+      <span class="mono num">01</span>
+      <span class="tag">Framework architecture</span>
+    </div>
+    <div class="case-grid">
+      <div>
+        <h3>Selenium to Playwright, for regression and production monitoring</h3>
+        <p class="problem"><b>The problem.</b> Full regression on the old Java/Selenium suite took two hours and had timing-based flaky failures, so it ran once a sprint.</p>
+        <p><b>What I did.</b> Co-architected the migration to Playwright in JavaScript (Node.js) for both frameworks, and wrote the helper layer that everything else sits on:</p>
+        <ul class="chips">
+          <li>click that waits for its API response</li>
+          <li>condition-based waits</li>
+          <li>soft-assertion class</li>
+          <li>feature-toggle handler</li>
+          <li>file handler</li>
+          <li>DB, API and messaging modules</li>
+        </ul>
+        <p class="result"><b>Result.</b> The timing-based flakiness went away, regression now runs every release, and other teams adopted the DB, API and messaging modules.</p>
+      </div>
+      <div class="viz">
+        <p class="viz-title mono">full regression runtime</p>
+        <div class="bar-row">
+          <span class="bar-label">Selenium · Java</span>
+          <div class="bar"><div class="fill old" style="--w:100%"><span>2h 00m</span></div></div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Playwright · JS</span>
+          <div class="bar"><div class="fill new" style="--w:33.3%"><span>40m</span></div></div>
+        </div>
+        <div class="cadence">
+          <div><span class="mono muted">before</span><b>every sprint</b></div>
+          <div class="arrow">→</div>
+          <div><span class="mono muted">now</span><b class="green">every release</b></div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 2. Kafka -->
+  <article class="case reveal">
+    <div class="case-meta">
+      <span class="mono num">02</span>
+      <span class="tag">Event-driven testing · built solo</span>
+    </div>
+    <div class="case-grid">
+      <div>
+        <h3>A Kafka event-validation and monitoring framework</h3>
+        <p class="problem"><b>The problem.</b> Business events start as rows in Oracle and pass through a database trigger and JMS before they reach Kafka. A UI or API test can't see whether the right message came out the other end.</p>
+        <p><b>What I did.</b> Built the framework on my own in Jest and Node.js. A test runs SQL in Oracle, the trigger fires, and the framework consumes the message from Kafka and checks it. It is data-driven and configured per environment, and every event is saved to MongoDB so failures can be debugged later.</p>
+        <p class="result"><b>Result.</b> Adding a new topic takes one config entry. I containerised the service with Docker and deployed it to AKS with Helm.</p>
+      </div>
+      <div class="viz">
+        <p class="viz-title mono">how a test flows</p>
+        <ol class="flow">
+          <li><b>Test</b><span>runs SQL</span></li>
+          <li><b>Oracle</b><span>trigger fires</span></li>
+          <li><b>JMS</b><span>carries it</span></li>
+          <li><b>Kafka</b><span>topic</span></li>
+          <li class="hl"><b>Validator</b><span>Jest checks it</span></li>
+          <li><b>MongoDB</b><span>stores event</span></li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <!-- 3. RAG -->
+  <article class="case reveal">
+    <div class="case-meta">
+      <span class="mono num">03</span>
+      <span class="tag">AI · RAG · LLM evaluation</span>
+    </div>
+    <div class="case-grid">
+      <div>
+        <h3>A RAG knowledge portal, from proof of concept to release</h3>
+        <p class="problem"><b>The problem.</b> Knowing how a user journey works meant digging through frontend repos, backend repos, work items and workflows owned by different squads.</p>
+        <p><b>What I did.</b> Built it with LangChain at two levels: each squad's own repos, work items and journeys, and an org level that connects squads so a whole journey can be answered in one place. I compared fixed-size, LLM-driven and semantic chunking, chose semantic, stored embeddings in ChromaDB, and added a confidence-score guardrail that escalates weak answers.</p>
+        <p><b>How I tested it.</b> Ground-truth datasets of questions and expected answers, scored on correctness, faithfulness, answer relevancy, context precision and context recall, with every LLM call traced in Langfuse.</p>
+      </div>
+      <div class="viz">
+        <p class="viz-title mono">chunking strategies compared</p>
+        <ul class="compare">
+          <li><span>Fixed-size</span><i class="x">tried</i></li>
+          <li><span>LLM-driven</span><i class="x">tried</i></li>
+          <li class="win"><span>Semantic</span><i>chosen ✓</i></li>
+        </ul>
+        <div class="gauges">
+          <div class="gauge"><div class="ring" style="--p:75"><b>70–80%</b></div><span>answer accuracy on ground truth</span></div>
+          <div class="gauge"><div class="ring" style="--p:80"><b>~80%</b></div><span>of the QA team uses it</span></div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 4. Agentic kit -->
+  <article class="case reveal">
+    <div class="case-meta">
+      <span class="mono num">04</span>
+      <span class="tag">AI agents · Claude Code</span>
+    </div>
+    <div class="case-grid">
+      <div>
+        <h3>An agentic QA kit that writes test cases from work items</h3>
+        <p class="problem"><b>The problem.</b> Writing test cases meant reading each work item by hand: the description, acceptance criteria, comments and linked pull requests.</p>
+        <p><b>What I did.</b> Worked on the core design: agents, skills and hooks that plug into our frontend and backend automation frameworks. The kit reads an Azure DevOps work item and its linked pull requests, pulls related context from the RAG portal and the database, writes the test cases and attaches them to the work item.</p>
+        <p class="result"><b>Result.</b> During testing, the suites use the kit with Claude Code to run tests, log bugs and write new automation. It moved from GPT-4o-mini to DeepSeek.</p>
+      </div>
+      <div class="viz">
+        <p class="viz-title mono">inputs and outputs</p>
+        <div class="kit">
+          <div class="kit-col">
+            <span>description</span><span>acceptance criteria</span><span>comments</span><span>linked PRs</span><span>RAG context</span><span>DB context</span>
+          </div>
+          <div class="kit-core"><b>QA kit</b><small>agents · skills · hooks</small></div>
+          <div class="kit-col out">
+            <span>test cases on the work item</span><span>test runs</span><span>bug reports</span><span>new automation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- Also -->
+  <div class="also reveal">
+    <h3 class="mono eyebrow">// also on my plate</h3>
+    <div class="also-grid">
+      <div><b>API regression</b><p>Java, TestNG and REST Assured with JSON schema checks, negative paths, and response time, throughput and error rate checks.</p></div>
+      <div><b>CI pipelines</b><p>Azure DevOps YAML pipelines that start temporary VM agents, run suites in parallel shards, and publish Allure and CTRF reports.</p></div>
+      <div><b>Production monitoring</b><p>Scripts for the main user flows in live environments, with ELK alerts on indexed log fields.</p></div>
+      <div><b>Cloud deploys</b><p>Docker images deployed to AKS with Helm, with ArgoCD and Azure KeyVault in the release path.</p></div>
+      <div><b>Test strategy</b><p>Test plans and cases from requirements, exploratory testing on mobile web and webviews, QA metrics and sign-off emails for releases.</p></div>
+      <div><b>Mentoring</b><p>PR reviews for junior engineers on code quality and framework patterns.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AWARDS ============ -->
+<section id="awards" class="wrap section">
+  <div class="sec-head reveal">
+    <p class="mono eyebrow">// recognition</p>
+    <h2>The work got noticed</h2>
+  </div>
+  <div class="awards">
+    <article class="award reveal">
+      <button class="cert" data-src="assets/sharp-shark-award.webp" data-alt="The Sharp Shark Award certificate, Bhushan Upwanshi, 18 Feb 2026" aria-label="View Sharp Shark Award certificate">
+        <img src="assets/sharp-shark-award.webp" alt="The Sharp Shark Award certificate" loading="lazy" width="1051" height="751">
+        <span class="zoom mono">view certificate ↗</span>
+      </button>
+      <div class="award-body">
+        <div class="award-top"><b>The Sharp Shark Award</b><span class="mono date">18 Feb 2026</span></div>
+        <span class="mono org">Bajaj Finserv Health</span>
+        <p>For building scalable automation frameworks for distributed systems.</p>
+      </div>
+    </article>
+    <article class="award reveal">
+      <button class="cert" data-src="assets/stellar-squad-award.webp" data-alt="Stellar Squad Award certificate, Bhushan Upwanshi, 05 May 2025" aria-label="View Stellar Squad Award certificate">
+        <img src="assets/stellar-squad-award.webp" alt="Stellar Squad Award certificate" loading="lazy" width="1051" height="751">
+        <span class="zoom mono">view certificate ↗</span>
+      </button>
+      <div class="award-body">
+        <div class="award-top"><b>Stellar Squad Award</b><span class="mono date">05 May 2025</span></div>
+        <span class="mono org">Bajaj Finserv Health</span>
+        <blockquote>"As BFHL pivots to a B2B tech platform, mini squads have delivered a technical solution to group companies marking our first tech-stack revenue and paving the way to serve other insurance firms in India and abroad."</blockquote>
+        <p class="cite mono">from the certificate</p>
+      </div>
+    </article>
+  </div>
+
+  <dialog id="lightbox" class="lightbox">
+    <form method="dialog"><button class="lb-close" aria-label="Close">×</button></form>
+    <img id="lb-img" src="" alt="">
+  </dialog>
+</section>
+
+<!-- ============ OPEN SOURCE ============ -->
+<section id="oss" class="wrap section">
+  <div class="sec-head reveal">
+    <p class="mono eyebrow">// open source</p>
+    <h2>Code you can read, install and run</h2>
+  </div>
+
+  <article class="feature reveal">
+    <div class="feature-copy">
+      <div class="feature-top">
+        <span class="tag">Published on npm</span>
+        <img src="https://img.shields.io/npm/v/playwright-standalone.svg?style=flat-square&color=3fb950" alt="npm version" loading="lazy">
+        <img src="https://github.com/BhushanUpwanshi/playwright-standalone/actions/workflows/ci.yml/badge.svg" alt="CI status" loading="lazy">
+      </div>
+      <h3>playwright-standalone</h3>
+      <p>Runs Playwright suites without a test runner, and records the one thing Playwright's own video can't: <b>a single continuous video that follows the active tab and stops at the step that failed.</b></p>
+      <table class="vs">
+        <thead><tr><th></th><th>Stock Playwright</th><th>playwright-standalone</th></tr></thead>
+        <tbody>
+          <tr><td>Tab switches</td><td>one video per page</td><td class="g">one stream that follows the tab</td></tr>
+          <tr><td>Video length</td><td>whole test</td><td class="g">cut at the failing step</td></tr>
+          <tr><td>Long waits</td><td>real time</td><td class="g">idle stretches compressed</td></tr>
+          <tr><td>Page dies mid-run</td><td>test aborts</td><td class="g">recovers and continues</td></tr>
+        </tbody>
+      </table>
+      <ul class="facts mono">
+        <li><b>55</b> unit tests</li>
+        <li><b>3</b> Node versions in CI</li>
+        <li><b>0</b> peer dependencies</li>
+      </ul>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/BhushanUpwanshi/playwright-standalone" target="_blank" rel="noopener">View on GitHub</a>
+        <a class="btn" href="https://www.npmjs.com/package/playwright-standalone" target="_blank" rel="noopener">npm i playwright-standalone</a>
+      </div>
+    </div>
+    <div class="code">
+      <div class="term-bar"><i></i><i></i><i></i><span class="mono">checkout.ts</span></div>
+<pre class="mono"><code><span class="k">import</span> { StandAloneClass } <span class="k">from</span> <span class="s">'playwright-standalone'</span>;
+
+<span class="k">const</span> s = <span class="k">new</span> <span class="t">StandAloneClass</span>();
+
+s.<span class="f">describe</span>(<span class="s">'Checkout journey'</span>, () => {
+  s.<span class="f">setup</span>(<span class="k">async</span> (page) => {
+    <span class="k">await</span> page.<span class="f">goto</span>(<span class="s">'https://example.com'</span>);
+  });
+
+  s.<span class="f">run</span>(<span class="s">'TC-02 | continues into a new tab'</span>, <span class="k">async</span> (page) => {
+    <span class="k">const</span> popup = <span class="k">await</span> page.<span class="f">context</span>().<span class="f">newPage</span>();
+    <span class="k">await</span> popup.<span class="f">goto</span>(<span class="s">'https://example.com/cart'</span>);
+    <span class="k">await</span> s.<span class="f">switchToPage</span>(popup); <span class="c">// recording follows</span>
+  });
+});
+
+process.<span class="f">exit</span>(<span class="k">await</span> s.<span class="f">execute</span>({ video: <span class="k">true</span> }));</code></pre>
+    </div>
+  </article>
+
+  <div class="cards">
+    <a class="card reveal" href="https://github.com/BhushanUpwanshi/restassured-api-framework" target="_blank" rel="noopener">
+      <p class="tag">API framework · Java</p>
+      <h3>restassured-api-framework</h3>
+      <p>A multi-module Maven framework built as a library, the way a team pulls one from Nexus. One service layer drives both TestNG suites and Cucumber scenarios. WireMock covers 503-then-200 retries, timeouts and malformed bodies, and ArchUnit fails the build on any layer violation.</p>
+      <ul class="facts mono"><li><b>129</b> framework tests</li><li><b>55</b> live tests</li><li><b>86%</b> coverage</li></ul>
+      <p class="stack mono">Java 17 · REST Assured · TestNG · Cucumber · WireMock · Docker</p>
+    </a>
+    <a class="card reveal" href="https://github.com/BhushanUpwanshi/llm-eval-framework" target="_blank" rel="noopener">
+      <p class="tag">LLM testing · Python</p>
+      <h3>llm-eval-framework</h3>
+      <p>Tests a sample support assistant with a RAG bot, a multi-turn chatbot and a tool-calling agent. Cheap deterministic checks run first, then a judge from a different model family scores the rest. CI fails any run whose scores drop below baseline.</p>
+      <ul class="facts mono"><li><b>44</b> goldens</li><li><b>94</b> offline tests</li><li><b>CI</b> score gate</li></ul>
+      <p class="stack mono">Python · DeepEval · pytest · GitHub Actions</p>
+    </a>
+    <a class="card reveal" href="https://github.com/BhushanUpwanshi/playwright-e2e-framework" target="_blank" rel="noopener">
+      <p class="tag">UI framework · TypeScript</p>
+      <h3>playwright-e2e-framework</h3>
+      <p>Page objects that don't depend on any test runner. The same screens, locators and test data drive both @playwright/test specs and runner-less journeys through playwright-standalone, and the framework's own core has its own tests.</p>
+      <ul class="facts mono"><li><b>2</b> engines</li><li><b>1</b> domain layer</li><li><b>CI</b> green</li></ul>
+      <p class="stack mono">TypeScript · Playwright · Allure · CTRF</p>
+    </a>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section id="skills" class="wrap section">
+  <div class="sec-head reveal">
+    <p class="mono eyebrow">// toolbox</p>
+    <h2>Skills</h2>
+  </div>
+  <div class="skill-groups reveal">
+    <div><h4>Languages</h4><p><span>Java</span><span>JavaScript</span><span>TypeScript</span><span>SQL</span><span>Python</span></p></div>
+    <div><h4>UI automation</h4><p><span>Playwright</span><span>Selenium WebDriver</span><span>Page Object Model</span><span>Screenplay</span></p></div>
+    <div><h4>API automation</h4><p><span>REST Assured</span><span>Postman</span><span>JSON schema</span><span>WireMock</span></p></div>
+    <div><h4>Test frameworks</h4><p><span>TestNG</span><span>Jest</span><span>Cucumber</span><span>pytest</span></p></div>
+    <div><h4>Messaging and data</h4><p><span>Apache Kafka</span><span>JMS</span><span>Oracle</span><span>MongoDB</span></p></div>
+    <div><h4>CI/CD and cloud</h4><p><span>Azure DevOps</span><span>GitHub Actions</span><span>Jenkins</span><span>Docker</span><span>AKS</span><span>Helm</span><span>ArgoCD</span><span>Maven</span></p></div>
+    <div><h4>AI and LLM testing</h4><p><span>RAG</span><span>LangChain</span><span>ChromaDB</span><span>DeepEval</span><span>LLM-as-judge</span><span>Langfuse</span><span>Claude Code</span></p></div>
+    <div><h4>Reporting and monitoring</h4><p><span>Allure</span><span>CTRF</span><span>ELK Stack</span></p></div>
+  </div>
+</section>
+
+<!-- ============ JOURNEY ============ -->
+<section id="journey" class="wrap section">
+  <div class="sec-head reveal">
+    <p class="mono eyebrow">// career</p>
+    <h2>From mechanical engineering to test architecture</h2>
+  </div>
+  <ol class="timeline">
+    <li class="reveal"><span class="mono when">2019 – 2023</span><b>B.E. Mechanical Engineering, Minor in Information Technology</b><p>Shri Ramdeobaba College of Engineering and Management, Nagpur.</p></li>
+    <li class="reveal"><span class="mono when">Feb – Aug 2024</span><b>PG Diploma in Advanced Computing</b><p>C-DAC, Feb to Aug 2024.</p></li>
+    <li class="reveal"><span class="mono when">Sep 2024</span><b>SDET Intern, Bajaj Finserv Health</b><p>Selenium WebDriver suites in Java and API tests in TestNG and REST Assured. Moved static suites to data-driven design. That legacy work made the case for the Playwright rewrite.</p></li>
+    <li class="reveal"><span class="mono when">Mar 2025</span><b>Promoted to SDET</b><p>Playwright migration, the Kafka framework, the RAG portal and the agentic QA kit.</p></li>
+    <li class="reveal"><span class="mono when">May 2025</span><b>Stellar Squad Award</b><p>Our squad delivered a technical solution to group companies, the company's first tech-stack revenue.</p></li>
+    <li class="reveal"><span class="mono when">Feb 2026</span><b>The Sharp Shark Award</b><p>For building scalable automation frameworks for distributed systems.</p></li>
+    <li class="reveal"><span class="mono when">2026</span><b>Shipped playwright-standalone to npm</b><p>My first published package, plus three public framework repos with green CI.</p></li>
+    <li class="reveal next">
+      <span class="mono when">next up<span class="caret"></span></span>
+      <b class="mono">$ git checkout -b <span class="grad">what-comes-next</span></b>
+      <p>Already on the bench:</p>
+      <ul class="wip">
+        <li><span class="mono status">building</span> An open-source version of my Kafka event-validation framework</li>
+        <li><span class="mono status">building</span> Load and performance testing with k6</li>
+      </ul>
+      <p class="teaser">The bigger next step is a team where frameworks like these matter. <a href="#contact">Could that be yours? →</a></p>
+    </li>
+  </ol>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="wrap section">
+  <div class="contact reveal">
+    <div class="contact-copy">
+      <p class="mono eyebrow">// contact</p>
+      <h2>Hiring an SDET? Let's talk.</h2>
+      <p class="contact-lead">I'm looking for a team where test frameworks get built like real software. Email or call, whichever suits you.</p>
+      <div class="email-row">
+        <a class="email mono" href="mailto:shanupb9@gmail.com">shanupb9@gmail.com</a>
+        <button class="copy mono" type="button" data-copy="shanupb9@gmail.com">copy</button>
+      </div>
+      <div class="email-row phone-row">
+        <a class="phone mono" href="tel:+919130125711">+91 91301 25711</a>
+        <button class="copy mono" type="button" data-copy="+919130125711">copy</button>
+      </div>
+      <dl class="quick">
+        <div><dt>Role</dt><dd>SDET · test automation</dd></div>
+        <div><dt>Based in</dt><dd>Pune, India</dd></div>
+        <div><dt>Open to</dt><dd>Roles across India and remote</dd></div>
+        <div><dt>Notice period</dt><dd>60 days</dd></div>
+      </dl>
+      <div class="cta">
+        <a class="btn primary" href="mailto:shanupb9@gmail.com">Email me</a>
+        <a class="btn" href="Bhushan_Upwanshi_SDET.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+        <a class="btn" href="https://linkedin.com/in/bhushanupwanshi" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/BhushanUpwanshi" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <figure class="contact-photo">
+      <div class="photo-frame"><img src="assets/bhushan.webp" alt="Bhushan Upwanshi" width="640" height="800" loading="lazy"></div>
+      <figcaption class="mono"><span class="cat">^..^</span> that's me. say hi</figcaption>
+    </figure>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap foot mono">
+  <span>© <span id="yr">2026</span> Bhushan Upwanshi</span>
+  <span class="foot-cat">^..^ <em>thanks for scrolling all the way down</em></span>
+</footer>
+
+<script src="main.js" defer></script>
+</body>
+</html>
