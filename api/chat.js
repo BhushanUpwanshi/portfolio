@@ -2,7 +2,9 @@
 // Vercel serverless function. The Gemini key lives in the GEMINI_API_KEY environment variable.
 const PROFILE = require('./_profile');
 
-const MODELS = [process.env.GEMINI_MODEL, 'gemini-flash-latest', 'gemini-2.5-flash'].filter(Boolean);
+// Tried in order. Busy (503), rate-limited (429) or retired (404) models fall through to the next one.
+const MODELS = [...new Set([process.env.GEMINI_MODEL, 'gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.5-flash-lite', 'gemini-flash-lite-latest'].filter(Boolean))];
+const RETRYABLE = new Set([404, 429, 500, 503]);
 const ALLOWED_HOSTS = ['bhushanupwanshi.vercel.app', 'localhost', '127.0.0.1'];
 const MAX_MSG = 500, MAX_TURNS = 8;
 
@@ -36,7 +38,7 @@ const hostOf = v => { try { return new URL(v).hostname; } catch { return ''; } }
 
 async function ask(model, contents) {
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 20000);
+  const timer = setTimeout(() => ctrl.abort(), 12000);
   try {
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
       method: 'POST',
@@ -80,17 +82,22 @@ module.exports = async (req, res) => {
 
   try {
     for (const model of MODELS) {
-      const { status, data } = await ask(model, contents);
-      if (status === 404) continue; // model id retired: try the next one
+      let r;
+      try { r = await ask(model, contents); }
+      catch (e) { console.error('gemini', model, 'timeout/network', e && e.message); continue; }
+      const { status, data } = r;
+      if (RETRYABLE.has(status)) { console.warn('gemini', model, status, 'trying next model'); continue; }
       if (status !== 200) {
-        console.error('gemini', model, status, data && data.error && data.error.message);
-        return res.status(502).json({ error: 'The assistant is unavailable right now.' });
+        const g = (data && data.error) || {};
+        console.error('gemini', model, status, g.status, g.message);
+        // detail = Google's status code only (e.g. PERMISSION_DENIED); visible in DevTools, not shown in the chat
+        return res.status(502).json({ error: 'The assistant is unavailable right now.', detail: `${status} ${g.status || ''}`.trim() });
       }
       const reply = (data.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
       if (!reply) return res.status(502).json({ error: 'No answer this time. Please rephrase.' });
       return res.status(200).json({ reply });
     }
-    return res.status(502).json({ error: 'The assistant is unavailable right now.' });
+    return res.status(503).json({ error: 'The assistant is busy right now. Please try again in a minute.' });
   } catch (e) {
     console.error('chat', e && e.name, e && e.message);
     return res.status(504).json({ error: 'The assistant took too long. Please try again.' });
