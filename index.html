@@ -501,6 +501,38 @@ process.<span class="f">exit</span>(<span class="k">await</span> s.<span class="
   </div>
 </footer>
 
+<!-- chat assistant -->
+<button class="chat-fab" id="chat-fab" type="button" aria-expanded="false" aria-controls="chat-panel">
+  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 5h16v11H9l-5 4z"/></svg>
+  <span>Ask about Bhushan</span>
+</button>
+<section class="chat-panel" id="chat-panel" role="dialog" aria-label="Ask about Bhushan" hidden>
+  <header class="chat-head">
+    <div>
+      <b>Ask about Bhushan</b>
+      <small>An AI assistant that knows my work can give you a briefing about me. for more information, email me at shanupb9@gmail.com.</small>
+    </div>
+    <button class="chat-x" id="chat-close" type="button" aria-label="Close chat">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </header>
+  <div class="chat-log" id="chat-log" aria-live="polite">
+    <p class="msg bot">Hi. Ask me about Bhushan's work, projects or skills.</p>
+    <div class="chat-suggest" id="chat-suggest">
+      <button type="button">What AI work has Bhushan done?</button>
+      <button type="button">How did the Playwright migration go?</button>
+      <button type="button">What is playwright-standalone?</button>
+      <button type="button">How do I contact Bhushan?</button>
+    </div>
+  </div>
+  <form class="chat-form" id="chat-form">
+    <input id="chat-input" type="text" maxlength="500" autocomplete="off" placeholder="Type a question" aria-label="Your question" required>
+    <button type="submit" aria-label="Send">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg>
+    </button>
+  </form>
+</section>
+
 <script src="main.js" defer></script>
 </body>
 </html>

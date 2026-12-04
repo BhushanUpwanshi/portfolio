@@ -162,5 +162,78 @@
   };
   tickClock(); setInterval(tickClock, 30000);
 
+  /* ---------- chat assistant ---------- */
+  const fab = $('#chat-fab'), panel = $('#chat-panel');
+  if (fab && panel) {
+    const log = $('#chat-log'), form = $('#chat-form'), input = $('#chat-input');
+    const sendBtn = $('button[type="submit"]', form), suggest = $('#chat-suggest');
+    const history = [];
+    let busy = false;
+
+    const openChat = () => { panel.hidden = false; fab.setAttribute('aria-expanded', 'true'); input.focus(); };
+    const closeChat = () => { panel.hidden = true; fab.setAttribute('aria-expanded', 'false'); fab.focus(); };
+    fab.addEventListener('click', openChat);
+    $('#chat-close').addEventListener('click', closeChat);
+    panel.addEventListener('keydown', e => { if (e.key === 'Escape') closeChat(); });
+
+    // text only, with emails and links made clickable (no innerHTML from the model)
+    const addMsg = (text, cls) => {
+      const p = document.createElement('p');
+      p.className = 'msg ' + cls;
+      const re = /([\w.+-]+@[\w-]+\.[\w.]+|https?:\/\/[^\s)]+|(?:github\.com|linkedin\.com|npmjs\.com)\/[^\s),]+)/g;
+      let last = 0, m;
+      while ((m = re.exec(text))) {
+        p.append(text.slice(last, m.index));
+        const a = document.createElement('a');
+        const v = m[0].replace(/[.,]$/, '');
+        a.textContent = v;
+        a.href = v.includes('@') && !v.startsWith('http') ? 'mailto:' + v : (v.startsWith('http') ? v : 'https://' + v);
+        if (!a.href.startsWith('mailto:')) { a.target = '_blank'; a.rel = 'noopener'; }
+        p.append(a);
+        last = m.index + v.length;
+      }
+      p.append(text.slice(last));
+      log.append(p);
+      log.scrollTop = log.scrollHeight;
+      return p;
+    };
+
+    const send = async text => {
+      text = text.trim();
+      if (!text || busy) return;
+      busy = true; sendBtn.disabled = true;
+      if (suggest) suggest.remove();
+      addMsg(text, 'user');
+      input.value = '';
+      const typing = addMsg('Thinking…', 'bot typing');
+      try {
+        const r = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: text, history: history.slice(-8) }),
+        });
+        const data = await r.json().catch(() => ({}));
+        typing.remove();
+        if (r.ok && data.reply) {
+          addMsg(data.reply, 'bot');
+          history.push({ role: 'user', text }, { role: 'model', text: data.reply });
+        } else if (r.status === 404 || r.status === 405 || r.status === 501) {
+          addMsg("The assistant only runs on the live site. Meanwhile, you can email shanupb9@gmail.com.", 'bot err');
+        } else {
+          addMsg((data.error || 'Something went wrong.') + ' You can also email shanupb9@gmail.com.', 'bot err');
+        }
+      } catch (e) {
+        typing.remove();
+        addMsg(location.protocol === 'file:'
+          ? 'The assistant only runs on the live site. Meanwhile, you can email shanupb9@gmail.com.'
+          : "I couldn't reach the assistant. Please email shanupb9@gmail.com.", 'bot err');
+      }
+      busy = false; sendBtn.disabled = false; input.focus();
+    };
+
+    form.addEventListener('submit', e => { e.preventDefault(); send(input.value); });
+    if (suggest) $$('button', suggest).forEach(b => b.addEventListener('click', () => send(b.textContent)));
+  }
+
   console.log('%c^..^  hi there, fellow inspector of consoles.\n      Email me: shanupb9@gmail.com', 'color:#0f5f73;font:14px monospace');
 })();
