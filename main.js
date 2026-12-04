@@ -1,10 +1,44 @@
 (() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  // ---- terminal ----
-  const lines = [
-    ['<span class="p">$</span> claude "write test cases for this work item"', 550],
-    ['<span class="v">›</span> <span class="dim">qa-kit: agents · skills · hooks</span>', 300],
+  /* ---------- theme toggle ---------- */
+  const root = document.documentElement;
+  const themeBtn = $('#theme-toggle');
+  if (themeBtn) themeBtn.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+
+  /* ---------- mobile menu ---------- */
+  const nav = $('#main-nav'), menuBtn = $('#menu-toggle');
+  const closeMenu = () => { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); };
+  if (menuBtn) {
+    menuBtn.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    $$('a', nav).forEach(a => a.addEventListener('click', closeMenu));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+    document.addEventListener('click', e => { if (!nav.contains(e.target) && !menuBtn.contains(e.target)) closeMenu(); });
+  }
+
+  /* ---------- header shadow + reading progress ---------- */
+  const header = $('#header'), bar = $('#progress');
+  const onScroll = () => {
+    const y = window.scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    header.classList.toggle('scrolled', y > 8);
+    bar.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* ---------- terminal ---------- */
+  const term = $('#term');
+  const script = [
+    ['<span class="p">$</span> qa-kit generate-tests --from-work-item', 550],
+    ['<span class="v">›</span> <span class="dim">agents · skills · hooks · model: DeepSeek</span>', 300],
     ['<span class="v">›</span> reading description, AC, comments, linked PRs', 380],
     ['<span class="v">›</span> pulling context from RAG portal + database', 380],
     ['<span class="ok">✓</span> test cases attached to the work item', 450],
@@ -17,28 +51,67 @@
     ['<span class="y">●</span> accuracy 70–80% · faithfulness · context recall', 300],
     ['<span class="ok">✓</span> used by ~80% of the QA team', 300],
   ];
-  const term = document.getElementById('term');
-  if (term) {
-    if (reduce) {
-      term.innerHTML = lines.map(l => l[0]).join('\n') + '\n<span class="caret"></span>';
-    } else {
-      let i = 0, html = '';
-      const next = () => {
-        if (i >= lines.length) { term.innerHTML = html + '<span class="caret"></span>'; return; }
-        html += lines[i][0] + '\n';
-        term.innerHTML = html + '<span class="caret"></span>';
-        setTimeout(next, lines[i++][1]);
-      };
-      setTimeout(next, 400);
-    }
-  }
+  let termRun = 0;
+  const play = () => {
+    if (!term) return;
+    const run = ++termRun;
+    if (reduce) { term.innerHTML = script.map(l => l[0]).join('\n') + '\n<span class="caret"></span>'; return; }
+    let i = 0, html = '';
+    term.innerHTML = '<span class="caret"></span>';
+    const next = () => {
+      if (run !== termRun) return;
+      if (i >= script.length) { term.innerHTML = html + '<span class="caret"></span>'; return; }
+      html += script[i][0] + '\n';
+      term.innerHTML = html + '<span class="caret"></span>';
+      setTimeout(next, script[i++][1]);
+    };
+    setTimeout(next, 350);
+  };
+  play();
+  const replay = $('#replay'); if (replay) replay.addEventListener('click', play);
 
-  // ---- counters ----
+  /* ---------- work: scroll-linked stories ---------- */
+  const tabs = $$('.work-tabs button');
+  const panels = tabs.map(t => document.getElementById(t.dataset.target));
+  const tabRow = $('.work-tabs');
+  const played = new WeakSet();
+  const animatePanel = p => {
+    if (!p || played.has(p)) return;
+    played.add(p);
+    requestAnimationFrame(() => requestAnimationFrame(() => $$('.fill, .ring', p).forEach(el => el.classList.add('anim'))));
+  };
+  const setActive = idx => {
+    tabs.forEach((t, i) => {
+      const on = i === idx;
+      t.classList.toggle('on', on);
+      if (on) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
+      panels[i].classList.toggle('on', on);
+    });
+    animatePanel(panels[idx]);
+    // on phones the tab row scrolls sideways: keep the active one in view
+    if (tabRow.scrollWidth > tabRow.clientWidth) {
+      const t = tabs[idx];
+      tabRow.scrollTo({ left: t.offsetLeft - (tabRow.clientWidth - t.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
+    }
+  };
+  // whichever story crosses the middle band of the screen is the active one
+  const storySpy = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) setActive(panels.indexOf(e.target));
+  }), { rootMargin: '-40% 0px -55% 0px' });
+  panels.forEach(p => storySpy.observe(p));
+  tabs.forEach((t, i) => t.addEventListener('click', () => {
+    const headerH = $('#header').offsetHeight;
+    const rowH = getComputedStyle(tabRow).position === 'sticky' && innerWidth <= 960 ? tabRow.offsetHeight : 0;
+    const y = panels[i].getBoundingClientRect().top + scrollY - headerH - rowH - 20;
+    scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+  }));
+
+  /* ---------- counters + reveal ---------- */
   const fmt = (n, sep) => sep ? n.toLocaleString('en-US') : String(n);
   const runCount = el => {
     const to = +el.dataset.to, sep = !!el.dataset.sep;
     if (reduce) { el.textContent = fmt(to, sep); return; }
-    const dur = 1400, t0 = performance.now();
+    const t0 = performance.now(), dur = 1300;
     const tick = now => {
       const p = Math.min(1, (now - t0) / dur);
       el.textContent = fmt(Math.round(to * (1 - Math.pow(1 - p, 3))), sep);
@@ -46,54 +119,48 @@
     };
     requestAnimationFrame(tick);
   };
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    $$('.count', e.target).forEach(runCount);
+    io.unobserve(e.target);
+  }), { threshold: 0.15 });
+  $$('.reveal').forEach(el => io.observe(el));
 
-  // ---- reveal on scroll ----
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      e.target.classList.add('in');
-      e.target.querySelectorAll('.count').forEach(runCount);
-      io.unobserve(e.target);
-    });
-  }, { threshold: 0.18 });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  /* ---------- active nav link ---------- */
+  const links = $$('.main-nav a[href^="#"]');
+  const spy = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  $$('main section[id]').forEach(s => spy.observe(s));
 
-  // ---- active nav link ----
-  const links = [...document.querySelectorAll('.nav nav a[href^="#"]')];
-  const spy = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
-    });
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  links.forEach(a => { const s = document.querySelector(a.getAttribute('href')); if (s) spy.observe(s); });
+  /* ---------- certificate lightbox ---------- */
+  const lb = $('#lightbox'), lbImg = $('#lb-img');
+  if (lb && lb.showModal) {
+    $$('.cert').forEach(btn => btn.addEventListener('click', () => {
+      lbImg.src = btn.dataset.src; lbImg.alt = btn.dataset.alt; lb.showModal();
+    }));
+    lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+  }
 
-  const yr = document.getElementById('yr');
-  if (yr) yr.textContent = new Date().getFullYear();
-})();
-
-// ---- certificate lightbox ----
-(() => {
-  const lb = document.getElementById('lightbox'), img = document.getElementById('lb-img');
-  if (!lb || !lb.showModal) return;
-  document.querySelectorAll('.cert').forEach(btn => btn.addEventListener('click', () => {
-    img.src = btn.dataset.src; img.alt = btn.dataset.alt; lb.showModal();
+  /* ---------- copy buttons ---------- */
+  $$('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {
+    const label = btn.classList.contains('copy') ? btn : (btn.querySelector('.copy-hint') || btn);
+    const old = label.textContent;
+    try { await navigator.clipboard.writeText(btn.dataset.copy); label.textContent = 'copied ✓'; btn.classList.add('done'); }
+    catch (e) { label.textContent = 'press Ctrl+C'; }
+    setTimeout(() => { label.textContent = old; btn.classList.remove('done'); }, 1600);
   }));
-  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
-})();
 
-// ---- ^..^ ----
-(() => {
-  console.log('%c^..^  hi there, fellow inspector of consoles.\n      Email me: shanupb9@gmail.com', 'color:#e3b341;font:14px monospace');
-  const cat = document.querySelector('.logo .cat');
-  if (!cat) return;
-  // the cat blinks now and then
-  setInterval(() => { cat.textContent = '^--^'; setTimeout(() => { cat.textContent = '^..^'; }, 180); }, 4200);
-})();
+  /* ---------- footer: year + Pune clock ---------- */
+  const yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
+  const clock = $('#clock');
+  const tickClock = () => {
+    if (!clock) return;
+    clock.textContent = new Intl.DateTimeFormat('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' }).format(new Date());
+  };
+  tickClock(); setInterval(tickClock, 30000);
 
-// ---- copy email ----
-document.querySelectorAll('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(btn.dataset.copy); btn.textContent = 'copied ✓'; btn.classList.add('done'); }
-  catch { btn.textContent = 'select it ↑'; }
-  setTimeout(() => { btn.textContent = 'copy'; btn.classList.remove('done'); }, 1800);
-}));
+  console.log('%c^..^  hi there, fellow inspector of consoles.\n      Email me: shanupb9@gmail.com', 'color:#0f5f73;font:14px monospace');
+})();
