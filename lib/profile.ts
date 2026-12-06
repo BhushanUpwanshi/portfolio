@@ -1,6 +1,6 @@
 // Facts the chatbot may use. Source: resume_master.md. Update this file when the resume changes.
 // Deliberately left out: notice period, salary, joining date, anything not on the resume.
-module.exports = `
+const PROFILE = `
 NAME: Bhushan Upwanshi
 ROLE: SDET (Software Development Engineer in Test) at Bajaj Finserv Health, Pune, India.
 OPEN TO: SDET roles across India and remote.
@@ -47,3 +47,5 @@ AWARDS (Bajaj Finserv Health)
 - The Sharp Shark Award, 18 Feb 2026: for building scalable automation frameworks for distributed systems.
 - Stellar Squad Award, 05 May 2025: for squad work as the company pivoted to a B2B tech platform, which delivered its first tech-stack revenue.
 `.trim();
+
+export default PROFILE;
