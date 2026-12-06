@@ -24,9 +24,9 @@
   --term: #13161b;
   --shadow: 0 1px 2px rgba(16,24,40,.04), 0 10px 28px -16px rgba(16,24,40,.18);
   --radius: 10px;
-  --serif: "Source Serif 4", Georgia, serif;
-  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --serif: var(--font-serif), "Source Serif 4", Georgia, serif;
+  --sans: var(--font-sans), "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: var(--font-mono), "IBM Plex Mono", ui-monospace, Consolas, monospace;
 }
 
 [data-theme="dark"] {
@@ -607,3 +607,45 @@ h3 { font: 600 21px/1.3 var(--sans); letter-spacing: -.01em; margin: 0 0 14px; }
   .chat-panel { right: 0; left: 0; bottom: 0; width: auto; height: min(78vh, 560px); border-radius: 14px 14px 0 0; }
 }
 @media print { .chat-fab, .chat-panel { display: none !important; } }
+
+/* =================== big screens ===================
+   The content used to stop at 1120px and sit in the middle with empty sides on
+   large monitors. From 1440px the layout widens and the type scales with it. */
+@media (min-width: 1440px) {
+  .wrap { max-width: 1320px; padding: 0 40px; }
+  body { font-size: 17.5px; }
+  h1 { font-size: 64px; }
+  h2 { font-size: 44px; max-width: 880px; }
+  .lead { font-size: 19.5px; max-width: 640px; }
+  .hero { padding: 104px 0 112px; }
+  .hero-grid { gap: 72px; }
+  .term-body { font-size: 14px; min-height: 360px; }
+  .work-explorer { grid-template-columns: 320px 1fr; gap: 36px; }
+  .stats, .also-grid, .cards { gap: 20px; }
+  .awards { gap: 32px; }
+  .timeline { max-width: 900px; }
+  .skill-groups { gap: 0 64px; }
+  .portrait { max-width: 340px; }
+}
+@media (min-width: 1800px) {
+  .wrap { max-width: 1560px; padding: 0 56px; }
+  body { font-size: 18.5px; }
+  h1 { font-size: 76px; }
+  h2 { font-size: 50px; max-width: 1000px; }
+  .lead { font-size: 21px; max-width: 720px; }
+  .hero { padding: 128px 0 136px; }
+  .hero-grid { gap: 96px; }
+  .term-body { font-size: 15px; min-height: 400px; }
+  .work-explorer { grid-template-columns: 360px 1fr; gap: 44px; }
+  .section { padding: 128px 0; }
+  .band { padding: 116px 0; }
+  .stat b { font-size: 52px; }
+  .timeline { max-width: 1040px; }
+  .skill-groups { grid-template-columns: repeat(3, 1fr); }
+  .portrait { max-width: 380px; }
+}
+@media (min-width: 2400px) {
+  .wrap { max-width: 1880px; }
+  body { font-size: 20px; }
+  h1 { font-size: 88px; }
+}
