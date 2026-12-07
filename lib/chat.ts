@@ -1,5 +1,6 @@
 // Server-only logic for the "Ask about Bhushan" assistant. The Gemini key is read from
 // GEMINI_API_KEY and never reaches the browser.
+import { startObservation } from '@langfuse/tracing';
 import PROFILE from './profile';
 
 // Tried in order. Busy (503), rate-limited (429) or retired (404) models fall through to the next one.
@@ -58,6 +59,8 @@ export function buildContents(message: string, rawHistory: unknown): Turn[] {
   return [...history, { role: 'user', parts: [{ text: message }] }];
 }
 
+const GEN_CONFIG = { temperature: 0.3, maxOutputTokens: 1024 };
+
 async function ask(model: string, contents: Turn[]) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 12000);
@@ -69,7 +72,7 @@ async function ask(model: string, contents: Turn[]) {
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: SYSTEM }] },
         contents,
-        generationConfig: { temperature: 0.3, maxOutputTokens: 1024 },
+        generationConfig: GEN_CONFIG,
       }),
     });
     const data = await r.json().catch(() => ({}));
@@ -81,20 +84,39 @@ export type ChatResult = { status: number; body: { reply?: string; error?: strin
 
 export async function answer(contents: Turn[]): Promise<ChatResult> {
   for (const model of MODELS) {
+    // One generation per attempt, so a fallback shows up in Langfuse as a failed call then the next model
+    const gen = startObservation('gemini', { model, input: contents, modelParameters: GEN_CONFIG }, { asType: 'generation' });
     let r;
     try { r = await ask(model, contents); }
-    catch (e) { console.error('gemini', model, 'timeout/network', (e as Error).message); continue; }
+    catch (e) {
+      console.error('gemini', model, 'timeout/network', (e as Error).message);
+      gen.update({ level: 'ERROR', statusMessage: `timeout/network: ${(e as Error).message}` }).end();
+      continue;
+    }
     const { status, data } = r;
-    if (RETRYABLE.has(status)) { console.warn('gemini', model, status, 'trying next model'); continue; }
+    const u = data?.usageMetadata;
+    if (u) gen.update({ usageDetails: { input: u.promptTokenCount ?? 0, output: (u.candidatesTokenCount ?? 0) + (u.thoughtsTokenCount ?? 0), total: u.totalTokenCount ?? 0 } });
+    if (RETRYABLE.has(status)) {
+      console.warn('gemini', model, status, 'trying next model');
+      gen.update({ level: 'WARNING', statusMessage: `HTTP ${status}, trying next model` }).end();
+      continue;
+    }
     if (status !== 200) {
       const g = data?.error ?? {};
       console.error('gemini', model, status, g.status, g.message);
+      gen.update({ level: 'ERROR', statusMessage: `HTTP ${status} ${g.status ?? ''} ${g.message ?? ''}`.trim() }).end();
       // detail = Google's status code only (e.g. PERMISSION_DENIED); visible in DevTools, not shown in the chat
       return { status: 502, body: { error: 'The assistant is unavailable right now.', detail: `${status} ${g.status ?? ''}`.trim() } };
     }
     const parts: { text?: string }[] = data?.candidates?.[0]?.content?.parts ?? [];
     const reply = parts.map(p => p.text ?? '').join('').trim();
-    if (!reply) return { status: 502, body: { error: 'No answer this time. Please rephrase.' } };
+    const finish = data?.candidates?.[0]?.finishReason;
+    gen.update({ output: reply, metadata: { finishReason: finish } });
+    if (!reply) {
+      gen.update({ level: 'WARNING', statusMessage: `empty reply (finishReason ${finish ?? 'none'})` }).end();
+      return { status: 502, body: { error: 'No answer this time. Please rephrase.' } };
+    }
+    gen.end();
     return { status: 200, body: { reply } };
   }
   return { status: 503, body: { error: 'The assistant is busy right now. Please try again in a minute.' } };

@@ -28,6 +28,7 @@ lib/
   content.ts          copy that repeats in a pattern (stats, projects, skills, timeline)
   profile.ts          the facts the chat assistant may use
   chat.ts             Gemini call, model fallback, origin check, rate limit
+  langfuse.ts         optional Langfuse tracing for the chat
 public/               resume PDF, images, favicon
 ```
 
@@ -40,3 +41,5 @@ npm run build      # production build + type check
 ```
 
 The chat needs `GEMINI_API_KEY` in `.env.local` (see `.env.example`). Without it, the rest of the site works and the chat says it isn't configured.
+
+To trace the chat in Langfuse, also set `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY` and `LANGFUSE_BASE_URL`. Each question becomes a trace with one generation per Gemini attempt (model, tokens, errors), grouped by an anonymous per-visit session id. Visitor IPs are not sent. Leave the keys empty and tracing stays off.

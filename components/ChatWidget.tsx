@@ -39,6 +39,8 @@ export default function ChatWidget() {
   const log = useRef<HTMLDivElement>(null);
   const field = useRef<HTMLInputElement>(null);
   const fab = useRef<HTMLButtonElement>(null);
+  // Anonymous per-page-load id so one visit's questions group together in tracing
+  const session = useRef('');
 
   useEffect(() => { if (open) field.current?.focus(); }, [open]);
   useEffect(() => { log.current?.scrollTo({ top: log.current.scrollHeight }); }, [msgs, busy]);
@@ -57,7 +59,7 @@ export default function ChatWidget() {
       const r = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: text, history }),
+        body: JSON.stringify({ message: text, history, sessionId: (session.current ||= crypto.randomUUID()) }),
       });
       const data = await r.json().catch(() => ({}));
       reply = r.ok && data.reply
